@@ -16,6 +16,7 @@ test('every draft is a valid email for every goal, with no em dashes', () => {
   }
 });
 test('drafts use the promised number', () => {
+  expect(drafts('Ex', 3, 'Alex')[0][1]).toContain('I promised three workouts this week. I did not do three workouts.');
   expect(drafts('Mom', 1, 'Alex')[0][1]).toContain('I promised one workout this week');
   expect(drafts('Best friend', 2, 'Alex')[0][1]).toContain('work out twice this week');
 });
@@ -25,6 +26,7 @@ test('one valid recipient only', () => {
 });
 test('verbs match the person', () => {
   expect(`${person('In-laws').Name} ${person('In-laws').gets}`).toBe('Your in-laws get');
+  expect(`${person('Ex').Name} ${person('Ex').knows}`).toBe('Your ex knows');
   expect(`${person('Boss').name} ${person('Boss').gets}`).toBe('your boss gets');
 });
 test('times read naturally in the person\'s zone', () => {

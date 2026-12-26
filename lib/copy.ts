@@ -2,6 +2,7 @@ import type { Email } from './db';
 
 /** How each person is named mid-sentence. `many` picks the verb. */
 export const PEOPLE = {
+  Ex: { name: 'your ex', many: false },
   Mom: { name: 'Mom', many: false },
   Partner: { name: 'your partner', many: false },
   Boss: { name: 'your boss', many: false },
@@ -10,11 +11,12 @@ export const PEOPLE = {
   'Gym buddy': { name: 'your gym buddy', many: false },
 } as const;
 export type Who = keyof typeof PEOPLE;
+export const FIRST: Who = 'Ex';
 export const isWho = (w: unknown): w is Who => typeof w === 'string' && Object.hasOwn(PEOPLE, w);
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 export function person(who: string) {
-  const p = PEOPLE[isWho(who) ? who : 'Mom'];
+  const p = PEOPLE[isWho(who) ? who : FIRST];
   return { name: p.name, Name: cap(p.name), gets: p.many ? 'get' : 'gets', knows: p.many ? 'know' : 'knows', suspects: p.many ? 'suspect' : 'suspects' };
 }
 
@@ -28,6 +30,10 @@ export function drafts(who: string, goal: number, name: string, week = true): Dr
   const times = goal === 1 ? 'once' : goal === 2 ? 'twice' : `${WORDS[goal]} times`;
   const tw = week ? ' this week' : '';
   const all: Record<Who, Draft[]> = {
+    Ex: [
+      ['Update on my revenge body', `Hi,\n\nI told everyone I would be in the best shape of my life by now. I promised ${n}${tw}. I did not do ${n}.\n\nThe revenge body is now a revenge nap. It is going very well.\n\nNo reply needed, ${name}`],
+      ['You can keep the gym hoodie', `Hi,\n\nIf you still have my gym hoodie, keep it. One of us should wear it to a gym.\n\nI missed my workout goal${tw}. You always said I was all talk. My phone now agrees with you.\n\nNo reply needed, ${name}`],
+    ],
     Mom: [
       ['You were right about the drums', `Hi Mom,\n\nI promised ${n}${tw}. I did not do ${n}.\n\nYou said I never finish anything. The drum kit, the sourdough, and now this. You may bring it up at dinner until further notice.\n\nYour least athletic child, ${name}`],
       ['Please stop telling people I lift', `Hi Mom,\n\nYou told the neighbors I am "very into fitness now". I need you to walk that back.\n\nI missed my workout goal${tw}. The couch and I are very happy together.\n\nLove, ${name}`],
@@ -53,7 +59,7 @@ export function drafts(who: string, goal: number, name: string, week = true): Dr
       ['Requesting a spot, emotionally', `Hey,\n\nI missed my workout goal${tw}. My heaviest lift was a burrito.\n\nYou may add ten pounds to my next set without telling me.\n\n${name}`],
     ],
   };
-  return all[isWho(who) ? who : 'Mom'];
+  return all[isWho(who) ? who : FIRST];
 }
 
 export const isWeek = (deadline: string | null, now: number) => !deadline || Date.parse(deadline) - now < 8 * 864e5;
@@ -67,7 +73,7 @@ export function firstName(username: string): string {
 export const EMAIL = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]{2,}$/;
 
 export function checkEmail(e: Partial<Email>): string | null {
-  if (!EMAIL.test(e.to ?? '') || e.to!.length > 254) return 'Enter one full email address, like mom@example.com.';
+  if (!EMAIL.test(e.to ?? '') || e.to!.length > 254) return 'Enter one full email address, like name@example.com.';
   if (!e.name?.trim()) return 'Enter the name to sign with.';
   if (!e.subject?.trim()) return 'Add a subject.';
   if (!e.body?.trim()) return 'Write something in the email.';

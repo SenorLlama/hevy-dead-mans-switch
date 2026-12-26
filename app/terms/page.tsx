@@ -13,7 +13,7 @@ export default function Page() {
       <ul>
         <li>If you miss a promise you armed, we send your email from your Gmail to the person you picked. It can&apos;t be unsent.</li>
         <li>You can edit or cancel until 24 hours before the deadline. After that, only a sick pass, unlinking an account or deleting your account stops it.</li>
-        <li>You wrote or approved the email, so you&apos;re responsible for what it says. Send it only to someone you know who will take it as a joke.</li>
+        <li>You wrote or approved the email, so you&apos;re responsible for what it says. Send it only to someone you know who will take it as a joke, never to someone who has asked you not to contact them.</li>
         <li>Don&apos;t use this to threaten, harass, spam, or pretend to be someone else. We may remove accounts that do.</li>
       </ul>
       <h2>How workouts count</h2>

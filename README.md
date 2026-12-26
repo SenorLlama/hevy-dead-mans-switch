@@ -9,7 +9,7 @@ Promise some workouts by a deadline. If you fall short, an embarrassing email yo
 ## How it works
 
 1. **Promise.** Log in with Hevy, then pick 1 to 7 workouts and a deadline.
-2. **Who.** Pick Mom, your partner, your boss, your in-laws, your best friend or your gym buddy. The app writes a joke, and you can change any word.
+2. **Who.** Pick your ex, Mom, your partner, your boss, your in-laws, your best friend or your gym buddy. The app writes a joke, and you can change any word.
 3. **Gmail.** Link Gmail with permission to send, not read.
 4. **Arm it.** The countdown starts.
 

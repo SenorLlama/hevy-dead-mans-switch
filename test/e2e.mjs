@@ -39,7 +39,7 @@ async function shot(name) {
 const btn = (name) => p.getByRole('button', { name, exact: true }), link = (name) => p.getByRole('link', { name, exact: true });
 const at = (path) => p.waitForURL((u) => u.pathname + u.search === path, { timeout: 8000 }), sees = (t) => p.getByText(t).first().waitFor({ timeout: 8000 });
 const sweep = async () => (await fetch(URL_ + '/api/sweep', { method: 'POST', headers: { 'x-sweep-secret': await s.secret() } })).json();
-const setup = async (who, to) => { await btn('Choose who finds out').click(); await at('/who'); if (who !== 'Mom') await btn(who).click(); await p.fill('#to', to); await p.getByRole('button', { name: /^Next/ }).click(); };
+const setup = async (who, to) => { await btn('Choose who finds out').click(); await at('/who'); if (who !== 'Ex') await btn(who).click(); await p.fill('#to', to); await p.getByRole('button', { name: /^Next/ }).click(); };
 
 try {
   for (let i = 0; ; i++) { if (await fetch(URL_).then((r) => r.ok, () => false)) break; if (i > 60) throw new Error('app did not start\n' + log); await new Promise((r) => setTimeout(r, 250)); }
@@ -57,9 +57,9 @@ try {
   // The email
   await btn('Choose who finds out').click(); await at('/who');
   await p.getByRole('button', { name: 'Next: link Gmail' }).click(); await sees('Enter one full email address');
-  await p.fill('#to', 'mom@example.com');
+  await p.fill('#to', 'ex@example.com');
   assert.match(await p.inputValue('textarea'), /I promised two workouts this week/);
-  await p.fill('#name', 'Sam'); assert.match(await p.inputValue('textarea'), /athletic child, Sam$/); await p.fill('#name', 'Alex');
+  await p.fill('#name', 'Sam'); assert.match(await p.inputValue('textarea'), /No reply needed, Sam$/); await p.fill('#name', 'Alex');
   await p.fill('#subject', 'My own words'); await btn('Another joke').click(); assert.notEqual(await p.inputValue('#subject'), 'My own words');
   await btn('Restore my version').click(); assert.equal(await p.inputValue('#subject'), 'My own words');
   await btn('Another joke').click(); await btn('Another joke').click(); await shot('03-who');
@@ -69,11 +69,11 @@ try {
   s.tickBox = false; await link('Link Gmail').click(); await at('/gmail?missing=1'); await shot('13-gmail-missing');
   s.tickBox = true; await link('Link Gmail again').click(); await at('/arm'); await sees('2 workouts by'); await shot('05-arm');
   await btn('Send myself a test first').click(); await sees('Test sent. Check your inbox.');
-  assert.match(s.mail[0], /To: alex@example\.com\r\nSubject: \[Test\] You were right/);
+  assert.match(s.mail[0], /To: alex@example\.com\r\nSubject: \[Test\] Update on my revenge body/);
 
   // Before the lock: edit, keep, then a workout arrives by webhook
-  await btn('Arm it').click(); await at('/countdown'); await sees('until Mom gets the email'); await shot('06-early');
-  await link('Edit the email').click(); await at('/edit'); await p.fill('#subject', 'The drums, again'); await shot('07-edit');
+  await btn('Arm it').click(); await at('/countdown'); await sees('until your ex gets the email'); await shot('06-early');
+  await link('Edit the email').click(); await at('/edit'); await p.fill('#subject', 'The nap, again'); await shot('07-edit');
   await btn('Save changes').click(); await at('/countdown');
   await btn('Cancel promise').click(); await sees('Your email will be deleted.'); await shot('06b-cancel'); await btn('Keep promise').click();
   s.addWorkout('Push day', new Date(Date.now() + 1000));
@@ -94,15 +94,15 @@ try {
 
   // Gmail breaks and is linked again
   await s.q('update users set google_ok = false'); await p.reload(); await sees('Gmail got unlinked.'); await shot('15-relink');
-  await link('Back to countdown').click(); await sees('until Mom'); await p.goto(URL_ + '/countdown'); await link('Link Gmail again').click(); await at('/countdown');
+  await link('Back to countdown').click(); await sees('until your ex'); await p.goto(URL_ + '/countdown'); await link('Link Gmail again').click(); await at('/countdown');
 
   // Deadline passes one workout short
   assert.equal((await fetch(URL_ + '/api/sweep', { method: 'POST' })).status, 401);
   await s.q("update promises set deadline = now() + interval '2 seconds', next_try = now() where status = 'armed'");
   await p.reload(); await sees('Checking your workouts'); await shot('09-checking');
   assert.deepEqual(await sweep(), { due: 1, checkups: 0 }); assert.deepEqual(await sweep(), { due: 0, checkups: 0 });
-  await sees('Mom knows.'); await shot('10-sent'); // the page notices by itself
-  assert.equal(s.mail.length, 2); assert.match(parse(s.mail[1]).headers, /To: mom@example\.com\r\nSubject: The drums, again/);
+  await sees('Your ex knows.'); await shot('10-sent'); // the page notices by itself
+  assert.equal(s.mail.length, 2); assert.match(parse(s.mail[1]).headers, /To: ex@example\.com\r\nSubject: The nap, again/);
 
   // A second promise, kept
   await btn('Make a new promise').click(); await at('/promise');

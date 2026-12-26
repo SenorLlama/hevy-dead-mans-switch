@@ -1,6 +1,6 @@
 'use server';
 import { redirect } from 'next/navigation';
-import { checkEmail, drafts, firstName, isWeek, isWho } from '@/lib/copy';
+import { checkEmail, drafts, FIRST, firstName, isWeek, isWho } from '@/lib/copy';
 import { open, seal } from '@/lib/crypto';
 import { readEmail, rpc, type Email, type User } from '@/lib/db';
 import { googleToken, revoke, sendMail } from '@/lib/google';
@@ -27,7 +27,7 @@ export async function savePromise(goal: number, deadline: string, tz: string): P
     const [subject, body] = drafts(user.draft!.who, goal, old.name, isWeek(deadline, now))[old.joke] ?? [old.subject, old.body];
     email = seal(JSON.stringify({ ...old, subject, body }));
   }
-  await save(user, { goal, deadline: new Date(at).toISOString(), tz, email });
+  await save(user, { goal, who: user.draft?.who ?? FIRST, deadline: new Date(at).toISOString(), tz, email });
   redirect('/who');
 }
 
