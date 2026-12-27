@@ -8,9 +8,10 @@ export default function Page() {
     <main className="legal">
       <Link href="/" className="brand">Dead Man&apos;s Switch</Link>
       <h1>Terms</h1>
-      <p>Last updated December 26, 2026</p>
+      <p>Last updated December 27, 2026</p>
       <h2>What you agree to</h2>
       <ul>
+        <li>You must be 16 or older and have your own Hevy account.</li>
         <li>If you miss a promise you armed, we send your email from your Gmail to the person you picked. It can&apos;t be unsent.</li>
         <li>You can edit or cancel until 24 hours before the deadline. After that, only a sick pass, unlinking an account or deleting your account stops it.</li>
         <li>You wrote or approved the email, so you&apos;re responsible for what it says. Send it only to someone you know who will take it as a joke, never to someone who has asked you not to contact them.</li>

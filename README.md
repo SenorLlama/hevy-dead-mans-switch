@@ -2,7 +2,7 @@
 
 Promise some workouts by a deadline. If you fall short, an embarrassing email you approved sends itself from your own Gmail.
 
-**Live app:** https://hevy-dead-mans-switch.vercel.app
+**Live app:** https://hevydeadmans.marvinguerra.com
 
 ![The countdown](docs/countdown.png)
 

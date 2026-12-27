@@ -8,7 +8,7 @@ export default function Page() {
     <main className="legal">
       <Link href="/" className="brand">Dead Man&apos;s Switch</Link>
       <h1>Privacy</h1>
-      <p>Last updated December 26, 2026</p>
+      <p>Last updated December 27, 2026</p>
       <h2>What we store</h2>
       <ul>
         <li><b>From Hevy:</b> your user ID, username, and access tokens. While a promise runs, we also keep the title and start time of workouts that count toward it.</li>
