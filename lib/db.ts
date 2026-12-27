@@ -28,4 +28,9 @@ export async function rpc<T = true>(fn: string, args: Record<string, unknown> = 
 }
 
 export const getUser = (id: string) => rpc<User>('user_get', { p_id: id });
+/** Changes when the countdown page should redraw. */
+export const stateTag = (user: User | null) => {
+  const p = user?.live ?? user?.last;
+  return [p?.id, p?.status, p?.logged, user?.google_ok, user?.hevy_ok].join();
+};
 export const readEmail = (p: PromiseRow | null | undefined): Email | null => (p?.email ? JSON.parse(open(p.email)) : null);

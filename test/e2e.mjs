@@ -99,8 +99,10 @@ try {
   // Deadline passes one workout short
   assert.equal((await fetch(URL_ + '/api/sweep', { method: 'POST' })).status, 401);
   await s.q("update promises set deadline = now() + interval '2 seconds', next_try = now() where status = 'armed'");
+  let letGo; const held = new Promise((r) => { letGo = r; }); // the send finishes before the page's first check
+  await p.route('**/api/state', async (r) => { await held; await r.continue(); });
   await p.reload(); await sees('Checking your workouts'); await shot('09-checking');
-  assert.deepEqual(await sweep(), { due: 1, checkups: 0 }); assert.deepEqual(await sweep(), { due: 0, checkups: 0 });
+  assert.deepEqual(await sweep(), { due: 1, checkups: 0 }); assert.deepEqual(await sweep(), { due: 0, checkups: 0 }); letGo();
   await sees('Your ex knows.'); await shot('10-sent'); // the page notices by itself
   assert.equal(s.mail.length, 2); assert.match(parse(s.mail[1]).headers, /To: ex@example\.com\r\nSubject: The nap, again/);
 

@@ -1,4 +1,4 @@
-import { getUser } from '@/lib/db';
+import { getUser, stateTag } from '@/lib/db';
 import { recount } from '@/lib/hevy';
 import { currentUser } from '@/lib/session';
 
@@ -10,6 +10,5 @@ export async function GET() {
     await recount(user, p).catch((e) => console.error('state recount', (e as Error).message));
     user = await getUser(user.id);
   }
-  const s = user?.live ?? user?.last;
-  return Response.json({ tag: [s?.id, s?.status, s?.logged, user?.google_ok, user?.hevy_ok].join() }, { headers: { 'cache-control': 'no-store' } });
+  return Response.json({ tag: stateTag(user) }, { headers: { 'cache-control': 'no-store' } });
 }

@@ -8,7 +8,7 @@ import { Icon } from '@/components/icons';
 import { AccountLink, Screen } from '@/components/screen';
 import { Timer } from '@/components/timer';
 import { person, plural, shortDay, spare, when } from '@/lib/copy';
-import { readEmail, type PromiseRow } from '@/lib/db';
+import { readEmail, stateTag, type PromiseRow } from '@/lib/db';
 import { footer } from '@/lib/google';
 import { requireUser } from '@/lib/session';
 
@@ -46,7 +46,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const user = await requireUser(), p = user.live, now = Date.now();
   if (!p) { if (user.last) return <Result p={user.last} now={now} />; redirect('/'); }
   const who = person(p.who), left = Math.max(0, p.goal - p.logged), over = Date.parse(p.deadline!) <= now;
-  const timer = { deadline: p.deadline!, locksAt: p.locks_at!, now };
+  const timer = { deadline: p.deadline!, locksAt: p.locks_at!, now, tag: stateTag(user) };
   if (!user.hevy_ok && !over) redirect('/hevy');
   if (!user.google_ok && !over && !(await searchParams).timer) return (
     <Screen order="art-top" art={<Plug />}
