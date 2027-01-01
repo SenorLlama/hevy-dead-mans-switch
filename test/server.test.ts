@@ -126,8 +126,10 @@ test('arming needs both links, a draft, enough time and no other promise', async
   expect(await row()).toMatchObject({ status: 'dud', reason: 'unlinked', email: null });
   expect(await rpc('promise_arm', { p_id: id })).toBe('unlinked');
   await finishGoogleLink(id, 'gc');
-  await rpc('draft_save', { p_id: id, p_goal: 1, p_who: 'Mom', p_email: mail(), p_tz: 'UTC', p_deadline: ahead(0.1) });
+  await rpc('draft_save', { p_id: id, p_goal: 1, p_who: 'Mom', p_email: mail(), p_tz: 'UTC', p_deadline: ahead(0.01) });
   expect(await rpc('promise_arm', { p_id: id })).toBe('late');
+  await rpc('draft_save', { p_id: id, p_goal: 1, p_who: 'Mom', p_email: mail(), p_tz: 'UTC', p_deadline: ahead(0.08) });
+  expect(await rpc('promise_arm', { p_id: id })).toBe('armed');
 });
 test('an empty send box does not link Gmail', async () => {
   s.tickBox = false;

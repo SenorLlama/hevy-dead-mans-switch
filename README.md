@@ -41,7 +41,7 @@ You need Node 22, a Supabase project, a [Hevy OAuth app](https://developers.hevy
 
 1. Run `npm install`.
 2. Copy `.env.example` to `.env.local` and fill it in.
-3. Run both files in `supabase/migrations` on your database, in order.
+3. Run the files in `supabase/migrations` on your database, in order.
 4. Add these addresses, using your own domain:
    - Hevy redirect: `/api/hevy/callback`
    - Hevy webhook: `/api/hevy/webhook`

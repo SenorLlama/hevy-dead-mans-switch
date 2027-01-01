@@ -10,6 +10,7 @@ export const SEND = 'https://www.googleapis.com/auth/gmail.send';
 export async function standin(port = 0) {
   const db = new PGlite();
   await db.exec(readFileSync(new URL('../supabase/migrations/0001_app.sql', import.meta.url), 'utf8'));
+  await db.exec(readFileSync(new URL('../supabase/migrations/0003_shorter_deadlines.sql', import.meta.url), 'utf8'));
   const s = {
     db, workouts: [], mail: [], codes: new Map(), refreshes: 0, revoked: [],
     hevyUser: { id: 'hevy-1', username: 'alex_lifts' }, hevyRefresh: 'hr0', hevyDown: false, hevyBroken: false,

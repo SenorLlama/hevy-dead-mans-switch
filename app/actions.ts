@@ -17,7 +17,7 @@ export async function savePromise(goal: number, deadline: string, tz: string): P
   if (user.live) redirect('/countdown');
   const at = Date.parse(deadline), now = Date.now();
   if (!Number.isInteger(goal) || goal < 1 || goal > 7) return 'Choose 1 to 7 workouts.';
-  if (!(at > now + 30 * 6e4)) return 'Pick a time at least 30 minutes from now.';
+  if (!(at > now + 5 * 6e4)) return 'Pick a time at least 5 minutes from now.';
   if (at > now + 31 * DAY) return 'Pick a day within the next month.';
   try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); } catch { tz = 'UTC'; }
   // Keep an untouched joke in step with the new number.
