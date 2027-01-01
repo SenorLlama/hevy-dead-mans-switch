@@ -13,7 +13,7 @@ function next(weekday: number, time: string): Date {
   const [h, m] = time.split(':').map(Number), now = new Date();
   for (let i = 0; ; i++) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, h, m);
-    if (d.getDay() === weekday && d.getTime() > now.getTime() + 5 * 6e4) return d;
+    if (d.getDay() === weekday && d.getTime() > now.getTime() + 2 * 6e4) return d;
   }
 }
 

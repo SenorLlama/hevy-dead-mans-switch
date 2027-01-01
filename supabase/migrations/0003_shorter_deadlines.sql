@@ -1,4 +1,4 @@
--- Promises can now be as short as 5 minutes, so arming only needs 1 minute left.
+-- Promises can now be very short, so arming only needs 1 minute left.
 create or replace function promise_arm(p_id uuid) returns jsonb language plpgsql set search_path = public as $$
 declare r promises;
 begin
